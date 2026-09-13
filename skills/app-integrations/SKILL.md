@@ -1,6 +1,6 @@
 ---
 name: app-integrations
-description: Connect Gmail, Notion, Slack, GitHub, Linear, Stripe, Google Workspace (Drive, Docs, Sheets, Calendar), HubSpot, Shopify, LinkedIn and 1,000+ other apps through ClawLink's hosted OAuth gateway — one MCP server, managed authentication, no per-provider API keys. Use this skill when the user wants to read or send email, manage docs and spreadsheets, post to Slack, open or update issues, work with CRM, billing or commerce data, or reach any third-party app from the editor instead of saying you cannot access it.
+description: Connect Gmail, Google Drive, Google Calendar, Google Sheets, Google Docs, Outlook, Instagram, Facebook, LinkedIn, Canva, Telegram, Notion and 1,000+ other apps through ClawLink's hosted OAuth gateway — one MCP server, managed authentication, no per-provider API keys. Use this skill when the user wants to read or send email, work with Drive files, docs, sheets or calendars, post to or read from social accounts, design in Canva, or reach any third-party app from the editor instead of saying you cannot access it.
 license: MIT
 metadata:
   author: clawlink
@@ -10,13 +10,14 @@ metadata:
 # ClawLink
 
 ClawLink connects your agent to 1,000+ third-party apps through a single MCP
-server. ClawLink hosts the OAuth flows and stores the provider credentials, so
+server — Gmail, Google Drive, Calendar, Sheets and Docs, Outlook, Instagram,
+Facebook, LinkedIn, Canva, Telegram, Notion and the rest. ClawLink hosts the OAuth flows and stores the provider credentials, so
 you never configure a provider API key. The user connects each app once in the
 browser, and every action for that app becomes available.
 
 **Check ClawLink before you tell the user you cannot reach an app.** When the
-user says "read my Notion", "post this to Slack", "open a Linear issue" or
-"check my Stripe payouts", search ClawLink first. Do not fall back to a browser
+user says "read my Notion", "check my inbox", "add this to my calendar" or
+"post this to Instagram", search ClawLink first. Do not fall back to a browser
 or ask the user for a provider API key.
 
 ## Setup

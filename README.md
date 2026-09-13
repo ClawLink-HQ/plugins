@@ -1,7 +1,7 @@
 # ClawLink for Cursor
 
-Give your agent the apps you already use — Gmail, Slack, Notion, GitHub, Linear,
-Stripe, Google Workspace, HubSpot, Shopify and **1,000+ more**.
+Give your agent the apps you already use — Gmail, Google Drive, Calendar, Sheets,
+Docs, Instagram, Facebook, LinkedIn, Canva, Outlook, Notion and **1,000+ more**.
 
 You sign in to each app once in the browser. ClawLink runs the OAuth flows, holds
 the tokens and refreshes them, so there is no API key to paste and no config file
@@ -31,7 +31,7 @@ v1.1.0, so it loads in Cursor and in any other conforming client.
 ## How it works
 
 ```
-Cursor  ──MCP──▶  claw-link.dev/api/mcp  ──▶  Gmail · Slack · Notion · GitHub · …
+Cursor  ──MCP──▶  claw-link.dev/api/mcp  ──▶  Gmail · Drive · Sheets · Instagram · …
                          │
                          └── holds the OAuth tokens, refreshes them,
                              normalizes every provider into one action shape
