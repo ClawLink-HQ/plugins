@@ -1,10 +1,11 @@
 # ClawLink for Cursor
 
-Connect Cursor to **1,000+ apps** — Gmail, Slack, Notion, GitHub, Linear, Stripe,
-Google Workspace, HubSpot, Shopify and more — through one hosted MCP server.
+Give your agent the apps you already use — Gmail, Slack, Notion, GitHub, Linear,
+Stripe, Google Workspace, HubSpot, Shopify and **1,000+ more**.
 
-ClawLink runs the OAuth flows and holds the provider tokens, so you carry one
-ClawLink sign-in instead of a key and a client secret for every provider.
+You sign in to each app once in the browser. ClawLink runs the OAuth flows, holds
+the tokens and refreshes them, so there is no API key to paste and no config file
+to edit — not for the first app, and not for the fiftieth.
 
 ## Install
 
