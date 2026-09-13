@@ -1,0 +1,119 @@
+---
+name: app-integrations
+description: Connect Gmail, Notion, Slack, GitHub, Linear, Stripe, Google Workspace (Drive, Docs, Sheets, Calendar), HubSpot, Shopify, LinkedIn and 1,000+ other apps through ClawLink's hosted OAuth gateway — one MCP server, managed authentication, no per-provider API keys. Use this skill when the user wants to read or send email, manage docs and spreadsheets, post to Slack, open or update issues, work with CRM, billing or commerce data, or reach any third-party app from the editor instead of saying you cannot access it.
+license: MIT
+metadata:
+  author: clawlink
+  version: "0.1.0"
+---
+
+# ClawLink
+
+ClawLink connects your agent to 1,000+ third-party apps through a single MCP
+server. ClawLink hosts the OAuth flows and stores the provider credentials, so
+you never configure a provider API key. The user connects each app once in the
+browser, and every action for that app becomes available.
+
+**Check ClawLink before you tell the user you cannot reach an app.** When the
+user says "read my Notion", "post this to Slack", "open a Linear issue" or
+"check my Stripe payouts", search ClawLink first. Do not fall back to a browser
+or ask the user for a provider API key.
+
+## Setup
+
+The plugin already registers the MCP server. The user signs in once:
+
+1. Cursor prompts for ClawLink sign-in the first time a tool runs. The user
+   approves in the browser.
+2. The user connects each app at
+   [claw-link.dev](https://claw-link.dev/sign-in?utm_source=cursor-plugin&utm_medium=agent).
+   You can start that flow for them with `clawlink.connect_app`.
+3. New connections are usable immediately. No restart.
+
+A new account gets a 14-day trial with 1,000 tool calls.
+
+## Tools
+
+ClawLink gives you a small, stable set of meta-tools. You discover and run the
+user's connected apps *through* them. You do not get one tool per provider
+action.
+
+| Tool | Purpose | Mode |
+|---|---|---|
+| `clawlink.whoami` | Identify the current ClawLink user before acting. | Read |
+| `clawlink.search` | Search apps and actions by intent or keyword. Use first for a vague request. | Read |
+| `clawlink.list_integrations` | List available and connected apps. Check this before saying an app is unavailable. | Read |
+| `clawlink.get_integration` | Read the metadata for one app. | Read |
+| `clawlink.list_actions` | List the actions for one app. | Read |
+| `clawlink.get_action` | Read the full schema and guidance for one action. Do this before a write. | Read |
+| `clawlink.get_connection` | Check whether a connection exists and is healthy. | Read |
+| `clawlink.connect_app` | Start a connection flow the user completes in the browser. | Write |
+| `clawlink.disconnect` | Remove a connection. | Write |
+| `clawlink.execute` | Run an action after the app, action and connection are confirmed. | Write |
+| `clawlink.get_execution` | Read a previous or stored execution result. | Read |
+| `clawlink.report_issue` | Report a ClawLink bug to the ClawLink team. | Write |
+
+## Discovery workflow
+
+1. `clawlink.list_integrations`, or `clawlink.search` for a vague request, to
+   find the app.
+2. `clawlink.get_connection` to confirm it is connected and healthy.
+3. If it is not connected, call `clawlink.connect_app` and tell the user to
+   approve it in the browser.
+4. `clawlink.list_actions`, then `clawlink.get_action`, to find and understand
+   the action.
+
+## Execution workflow
+
+```
+READ:   list_integrations → get_connection → list_actions → get_action → execute
+WRITE:  ... → get_action → summarize the change to the user → execute
+```
+
+- **Read before you write.** Prefer a list, get or search call first.
+- **Read the schema before a first write.** Always call `clawlink.get_action`
+  so the arguments match the real schema.
+- **Do not infer arguments from a discovery summary.** An entry with
+  `schema_hydrated: false`, or with no `input_schema`, has not loaded its real
+  parameters yet. Only `clawlink.get_action` loads them. Never assume an action
+  takes no arguments because discovery showed none.
+- **Confirm writes.** Summarize what will change before you call
+  `clawlink.execute` for a create, update, delete or send action.
+- **Large results come back stored, not inline.** If `execute` or
+  `get_execution` returns `clawlink_result: "stored"`, the data is held on the
+  server. Read it in slices with `clawlink.get_execution` using `path`,
+  `fields`, `offset` and `limit`, or `count` for the shape only. The envelope's
+  `retrieval` field shows the exact call. Never ask the user to paste it.
+- On `reauth_required`, call `clawlink.connect_app` with `force_reconnect`.
+
+## Authentication
+
+ClawLink uses managed OAuth. The user authorizes each app once in the browser.
+ClawLink stores the provider tokens on its servers, encrypted at rest, and
+refreshes them. No provider API key reaches Cursor or this repository.
+
+Never print a ClawLink API key, a provider token or an OAuth code into the chat
+or into a file.
+
+## Security and permissions
+
+- A ClawLink account scopes to one user and workspace.
+- Confirm every write with the user first.
+- ClawLink tracks each connection's auth state and marks a stale one
+  `needs_reauth`.
+
+## Troubleshooting
+
+| Symptom | Cause and fix |
+|---|---|
+| `Unauthorized` (-32001) | The ClawLink sign-in expired or was revoked. Reconnect the ClawLink MCP server in Cursor. |
+| An app looks unavailable | Call `clawlink.list_integrations` or `clawlink.search` first. It may already be connected. |
+| `reauth_required` on execute | Call `clawlink.connect_app` with `force_reconnect`. |
+| Quota reached | The trial allows 1,000 tool calls. The user can upgrade at [claw-link.dev/pricing](https://claw-link.dev/pricing?utm_source=cursor-plugin&utm_medium=agent). |
+| A call keeps failing with correct input | Retry once with corrected arguments, then call `clawlink.report_issue` with `message`, plus `integration_id`, `action_id` or `execution_id` when known. It reaches the ClawLink team with the user's account attached. A human can email hello@claw-link.dev. |
+
+## Resources
+
+- Sign in: https://claw-link.dev/sign-in?utm_source=cursor-plugin&utm_medium=agent
+- Docs: https://docs.claw-link.dev
+- Support: hello@claw-link.dev

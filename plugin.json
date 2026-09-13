@@ -1,0 +1,26 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
+  "name": "clawlink",
+  "version": "0.1.0",
+  "description": "Connect Cursor to 1,000+ apps — Gmail, Slack, Notion, GitHub, Linear, Stripe and more — through one hosted MCP server with managed OAuth.",
+  "author": {
+    "name": "ClawLink",
+    "email": "hello@claw-link.dev",
+    "url": "https://claw-link.dev"
+  },
+  "homepage": "https://claw-link.dev",
+  "repository": "https://github.com/ClawLink-HQ/cursor-plugin",
+  "license": "MIT",
+  "keywords": [
+    "integrations",
+    "oauth",
+    "mcp",
+    "gmail",
+    "slack",
+    "notion",
+    "github",
+    "linear",
+    "stripe",
+    "automation"
+  ]
+}
