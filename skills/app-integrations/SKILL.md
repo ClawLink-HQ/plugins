@@ -4,7 +4,7 @@ description: Connect Gmail, Google Drive, Google Calendar, Google Sheets, Google
 license: MIT
 metadata:
   author: clawlink
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
 # ClawLink
@@ -24,14 +24,15 @@ or ask the user for a provider API key.
 
 The plugin already registers the MCP server. The user signs in once:
 
-1. Cursor prompts for ClawLink sign-in the first time a tool runs. The user
-   approves in the browser.
+1. The agent client prompts for ClawLink sign-in the first time a tool runs.
+   The user approves in the browser. In Claude Code, the user runs `/mcp`,
+   selects `clawlink` and chooses Authenticate.
 2. The user connects each app at
-   [claw-link.dev](https://claw-link.dev/sign-in?utm_source=cursor-plugin&utm_medium=agent).
-   You can start that flow for them with `clawlink.connect_app`.
+   [claw-link.dev](https://claw-link.dev/sign-up?utm_source=agent-plugin&utm_medium=agent).
+   You can start that flow for them with `clawlink_connect_app`.
 3. New connections are usable immediately. No restart.
 
-A new account gets a 14-day trial with 1,000 tool calls.
+Plans: [claw-link.dev/pricing](https://claw-link.dev/pricing?utm_source=agent-plugin&utm_medium=agent).
 
 ## Tools
 
@@ -41,27 +42,27 @@ action.
 
 | Tool | Purpose | Mode |
 |---|---|---|
-| `clawlink.whoami` | Identify the current ClawLink user before acting. | Read |
-| `clawlink.search` | Search apps and actions by intent or keyword. Use first for a vague request. | Read |
-| `clawlink.list_integrations` | List available and connected apps. Check this before saying an app is unavailable. | Read |
-| `clawlink.get_integration` | Read the metadata for one app. | Read |
-| `clawlink.list_actions` | List the actions for one app. | Read |
-| `clawlink.get_action` | Read the full schema and guidance for one action. Do this before a write. | Read |
-| `clawlink.get_connection` | Check whether a connection exists and is healthy. | Read |
-| `clawlink.connect_app` | Start a connection flow the user completes in the browser. | Write |
-| `clawlink.disconnect` | Remove a connection. | Write |
-| `clawlink.execute` | Run an action after the app, action and connection are confirmed. | Write |
-| `clawlink.get_execution` | Read a previous or stored execution result. | Read |
-| `clawlink.report_issue` | Report a ClawLink bug to the ClawLink team. | Write |
+| `clawlink_whoami` | Identify the current ClawLink user before acting. | Read |
+| `clawlink_search` | Search apps and actions by intent or keyword. Use first for a vague request. | Read |
+| `clawlink_list_integrations` | List available and connected apps. Check this before saying an app is unavailable. | Read |
+| `clawlink_get_integration` | Read the metadata for one app. | Read |
+| `clawlink_list_actions` | List the actions for one app. | Read |
+| `clawlink_get_action` | Read the full schema and guidance for one action. Do this before a write. | Read |
+| `clawlink_get_connection` | Check whether a connection exists and is healthy. | Read |
+| `clawlink_connect_app` | Start a connection flow the user completes in the browser. | Write |
+| `clawlink_disconnect` | Remove a connection. | Write |
+| `clawlink_execute` | Run an action after the app, action and connection are confirmed. | Write |
+| `clawlink_get_execution` | Read a previous or stored execution result. | Read |
+| `clawlink_report_issue` | Report a ClawLink bug to the ClawLink team. | Write |
 
 ## Discovery workflow
 
-1. `clawlink.list_integrations`, or `clawlink.search` for a vague request, to
+1. `clawlink_list_integrations`, or `clawlink_search` for a vague request, to
    find the app.
-2. `clawlink.get_connection` to confirm it is connected and healthy.
-3. If it is not connected, call `clawlink.connect_app` and tell the user to
+2. `clawlink_get_connection` to confirm it is connected and healthy.
+3. If it is not connected, call `clawlink_connect_app` and tell the user to
    approve it in the browser.
-4. `clawlink.list_actions`, then `clawlink.get_action`, to find and understand
+4. `clawlink_list_actions`, then `clawlink_get_action`, to find and understand
    the action.
 
 ## Execution workflow
@@ -72,26 +73,26 @@ WRITE:  ... → get_action → summarize the change to the user → execute
 ```
 
 - **Read before you write.** Prefer a list, get or search call first.
-- **Read the schema before a first write.** Always call `clawlink.get_action`
+- **Read the schema before a first write.** Always call `clawlink_get_action`
   so the arguments match the real schema.
 - **Do not infer arguments from a discovery summary.** An entry with
   `schema_hydrated: false`, or with no `input_schema`, has not loaded its real
-  parameters yet. Only `clawlink.get_action` loads them. Never assume an action
+  parameters yet. Only `clawlink_get_action` loads them. Never assume an action
   takes no arguments because discovery showed none.
 - **Confirm writes.** Summarize what will change before you call
-  `clawlink.execute` for a create, update, delete or send action.
+  `clawlink_execute` for a create, update, delete or send action.
 - **Large results come back stored, not inline.** If `execute` or
   `get_execution` returns `clawlink_result: "stored"`, the data is held on the
-  server. Read it in slices with `clawlink.get_execution` using `path`,
+  server. Read it in slices with `clawlink_get_execution` using `path`,
   `fields`, `offset` and `limit`, or `count` for the shape only. The envelope's
   `retrieval` field shows the exact call. Never ask the user to paste it.
-- On `reauth_required`, call `clawlink.connect_app` with `force_reconnect`.
+- On `reauth_required`, call `clawlink_connect_app` with `force_reconnect`.
 
 ## Authentication
 
 ClawLink uses managed OAuth. The user authorizes each app once in the browser.
 ClawLink stores the provider tokens on its servers, encrypted at rest, and
-refreshes them. No provider API key reaches Cursor or this repository.
+refreshes them. No provider API key reaches the agent or this repository.
 
 Never print a ClawLink API key, a provider token or an OAuth code into the chat
 or into a file.
@@ -107,14 +108,14 @@ or into a file.
 
 | Symptom | Cause and fix |
 |---|---|
-| `Unauthorized` (-32001) | The ClawLink sign-in expired or was revoked. Reconnect the ClawLink MCP server in Cursor. |
-| An app looks unavailable | Call `clawlink.list_integrations` or `clawlink.search` first. It may already be connected. |
-| `reauth_required` on execute | Call `clawlink.connect_app` with `force_reconnect`. |
-| Quota reached | The trial allows 1,000 tool calls. The user can upgrade at [claw-link.dev/pricing](https://claw-link.dev/pricing?utm_source=cursor-plugin&utm_medium=agent). |
-| A call keeps failing with correct input | Retry once with corrected arguments, then call `clawlink.report_issue` with `message`, plus `integration_id`, `action_id` or `execution_id` when known. It reaches the ClawLink team with the user's account attached. A human can email hello@claw-link.dev. |
+| `Unauthorized` (-32001) | The ClawLink sign-in expired or was revoked. Reconnect the ClawLink MCP server in the agent client (`/mcp` in Claude Code). |
+| An app looks unavailable | Call `clawlink_list_integrations` or `clawlink_search` first. It may already be connected. |
+| `reauth_required` on execute | Call `clawlink_connect_app` with `force_reconnect`. |
+| Quota or credit reached | The user can upgrade or add credit at [claw-link.dev/pricing](https://claw-link.dev/pricing?utm_source=agent-plugin&utm_medium=agent). |
+| A call keeps failing with correct input | Retry once with corrected arguments, then call `clawlink_report_issue` with `message`, plus `integration_id`, `action_id` or `execution_id` when known. It reaches the ClawLink team with the user's account attached. A human can email hello@claw-link.dev. |
 
 ## Resources
 
-- Sign in: https://claw-link.dev/sign-in?utm_source=cursor-plugin&utm_medium=agent
+- Sign in: https://claw-link.dev/sign-in?utm_source=agent-plugin&utm_medium=agent
 - Docs: https://docs.claw-link.dev
 - Support: hello@claw-link.dev
