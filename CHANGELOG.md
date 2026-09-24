@@ -9,7 +9,7 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 ### Added
 
 - Claude Code support: `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json`
-  and `.mcp.json`. Install with `/plugin marketplace add ClawLink-HQ/cursor-plugin`.
+  and `.mcp.json`. Install with `/plugin marketplace add ClawLink-HQ/plugins`.
 
 ### Fixed
 

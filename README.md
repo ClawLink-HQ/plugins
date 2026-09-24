@@ -12,7 +12,7 @@ to edit — not for the first app, and not for the fiftieth.
 **Claude Code**
 
 ```
-/plugin marketplace add ClawLink-HQ/cursor-plugin
+/plugin marketplace add ClawLink-HQ/plugins
 /plugin install clawlink@clawlink
 ```
 
