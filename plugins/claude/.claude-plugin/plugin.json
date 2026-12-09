@@ -1,6 +1,7 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
   "name": "clawlink",
+  "displayName": "ClawLink",
   "version": "0.5.0",
   "description": "Give your agent the apps you already use \u2014 Gmail, Google Drive, Calendar, Sheets, Instagram, LinkedIn and 1,000+ more. One sign-in each, no API keys.",
   "author": {
@@ -26,6 +27,9 @@
   ],
   "icon": ".claude-plugin/icon.png",
   "privacyPolicyUrl": "https://claw-link.dev/privacy",
+  "termsOfServiceUrl": "https://claw-link.dev/terms",
+  "supportUrl": "https://claw-link.dev/contact",
+  "documentationUrl": "https://docs.claw-link.dev",
   "mcpServers": {
     "clawlink": {
       "type": "http",
