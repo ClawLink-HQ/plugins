@@ -1,0 +1,17 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/copilot/declarative-agent/v1.9/schema.json",
+  "version": "v1.9",
+  "name": "ClawLink",
+  "description": "Reads and acts in the apps you use outside Microsoft 365 — Gmail, Notion, Slack, HubSpot, Salesforce, Jira, GitHub and 1,000+ more — through ClawLink.",
+  "instructions": "$[file('instructions.txt')]",
+  "conversation_starters": [
+    { "title": "Connected apps", "text": "Which apps do I have connected in ClawLink?" },
+    { "title": "Gmail", "text": "Summarize my unread Gmail messages from today." },
+    { "title": "Notion", "text": "Find the Notion page about our Q3 roadmap and list its open items." },
+    { "title": "HubSpot", "text": "Show the HubSpot deals that moved to Closed Won this week." },
+    { "title": "Connect an app", "text": "Connect my Slack workspace to ClawLink." }
+  ],
+  "actions": [
+    { "id": "clawlinkMcp", "file": "ai-plugin.json" }
+  ]
+}

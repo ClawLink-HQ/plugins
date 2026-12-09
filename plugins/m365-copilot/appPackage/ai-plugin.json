@@ -1,0 +1,26 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/copilot/plugin/v2.4/schema.json",
+  "schema_version": "v2.4",
+  "name_for_human": "ClawLink",
+  "namespace": "clawlink",
+  "description_for_human": "Your apps outside Microsoft 365, called through your ClawLink account.",
+  "description_for_model": "ClawLink connects the user's own apps outside Microsoft 365 (Gmail, Google Drive, Sheets, Calendar, Notion, Slack, HubSpot, Salesforce, Jira, GitHub, Instagram, LinkedIn and 1,000+ more) through hosted OAuth. Use it whenever the user asks to read, search, create, update or send something in one of those apps. Flow: clawlink_search to find the app and action, clawlink_get_connection to check it is connected, clawlink_get_action for the input schema, then clawlink_execute_read or clawlink_execute_write. If the app is not connected, clawlink_connect_app returns a sign-in link for the user.",
+  "logo_url": "https://claw-link.dev/brand/logo/clawlink-app-icon-512.png",
+  "contact_email": "hello@claw-link.dev",
+  "legal_info_url": "https://claw-link.dev/terms",
+  "privacy_policy_url": "https://claw-link.dev/privacy",
+  "functions": [],
+  "runtimes": [
+    {
+      "type": "RemoteMCPServer",
+      "spec": {
+        "url": "${MCP_URL}"
+      },
+      "run_for_functions": ["*"],
+      "auth": {
+        "type": "OAuthPluginVault",
+        "reference_id": "${AUTH_REFERENCE_ID}"
+      }
+    }
+  ]
+}

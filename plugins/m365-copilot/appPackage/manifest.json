@@ -1,0 +1,39 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/teams/v1.30/MicrosoftTeams.schema.json",
+  "manifestVersion": "1.30",
+  "version": "1.0.0",
+  "id": "${APP_ID}",
+  "developer": {
+    "name": "ClawLink",
+    "websiteUrl": "https://claw-link.dev",
+    "privacyUrl": "https://claw-link.dev/privacy",
+    "termsOfUseUrl": "https://claw-link.dev/terms"
+  },
+  "icons": {
+    "color": "color.png",
+    "outline": "outline.png"
+  },
+  "name": {
+    "short": "ClawLink",
+    "full": "ClawLink for Microsoft 365 Copilot"
+  },
+  "description": {
+    "short": "Use Gmail, Notion, Slack, HubSpot and 1,000+ apps from Copilot.",
+    "full": "ClawLink gives Copilot the apps your team already uses outside Microsoft 365: Gmail, Google Drive, Sheets and Calendar, Notion, Slack, HubSpot, Salesforce, Jira, GitHub, Instagram, LinkedIn and 1,000+ more. Each person signs in to each app once in the browser; ClawLink holds the tokens, so no API key reaches Copilot. Copilot finds the right action, shows you what it will change, and runs it."
+  },
+  "accentColor": "#E0352B",
+  "copilotAgents": {
+    "declarativeAgents": [
+      {
+        "id": "clawlink",
+        "file": "declarativeAgent.json"
+      }
+    ]
+  },
+  "permissions": [
+    "identity"
+  ],
+  "validDomains": [
+    "claw-link.dev"
+  ]
+}

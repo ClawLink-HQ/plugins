@@ -4,6 +4,18 @@ All notable changes to this plugin are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.3.0] — 2026-12-09
+
+### Added
+
+- GitHub Copilot: `.github/plugin/marketplace.json` and `plugins/copilot/`.
+  Install with `copilot plugin marketplace add ClawLink-HQ/plugins`.
+- Google Antigravity: `plugins/antigravity/`. Install with
+  `agy plugin install https://github.com/ClawLink-HQ/plugins/tree/main/plugins/antigravity`.
+- MiniMax: `plugins/minimax/`, a skills-only package that uses the ClawLink CLI.
+- Microsoft 365 Copilot: `plugins/m365-copilot/`, a declarative agent package and its build script.
+- `scripts/check.mjs`: copies the skill into each host folder and checks each host's rules.
+
 ## [0.2.0] — 2026-09-24
 
 ### Added

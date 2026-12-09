@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "name": "clawlink",
+  "displayName": "ClawLink",
+  "version": "0.3.0",
+  "description": "Lets your agent read and act in the apps you already use — Gmail, Google Drive, Calendar, Sheets, Notion, Slack, Instagram, LinkedIn and 1,000+ more — without an API key for each one. You sign in to each app once in the browser.",
+  "author": "ClawLink",
+  "icon": "icon.png",
+  "category": "Productivity",
+  "exampleQueries": [
+    "Summarize my unread Gmail messages from today",
+    "Add a row to my Google Sheet with today's date and the build status",
+    "Find the last 10 posts and their engagement for @nike on Instagram"
+  ],
+  "apps": [],
+  "mcpServers": [],
+  "skills": [
+    "skills/clawlink/SKILL.md"
+  ]
+}

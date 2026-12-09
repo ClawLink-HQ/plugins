@@ -1,4 +1,4 @@
-# ClawLink plugin for Claude Code and Cursor
+# ClawLink plugin for Claude Code, Cursor, GitHub Copilot, Antigravity, MiniMax and Microsoft 365 Copilot
 
 Give your agent the apps you already use — Gmail, Google Drive, Calendar, Sheets,
 Docs, Instagram, Facebook, LinkedIn, Canva, Outlook, Notion and **1,000+ more**.
@@ -21,6 +21,27 @@ Then run `/mcp`, select `clawlink` and choose **Authenticate**.
 **Cursor**: install from the Cursor Marketplace, or add this repository as a plugin.
 Cursor prompts for ClawLink sign-in the first time a tool runs.
 
+**GitHub Copilot** (CLI; VS Code takes the same marketplace):
+
+```
+copilot plugin marketplace add ClawLink-HQ/plugins
+copilot plugin install clawlink@clawlink
+```
+
+**Google Antigravity**:
+
+```
+agy plugin install https://github.com/ClawLink-HQ/plugins/tree/main/plugins/antigravity
+```
+
+Then sign in under **Customizations > Installed > clawlink** (App) or with `/mcp` (CLI).
+
+**MiniMax** (MiniMax Code and MiniMax Agent): install ClawLink from the MiniMax Plugin
+Marketplace. It is a skill that uses the ClawLink CLI; see [`plugins/minimax`](plugins/minimax).
+
+**Microsoft 365 Copilot**: an admin uploads the app package. Build and setup steps:
+[`plugins/m365-copilot`](plugins/m365-copilot).
+
 The plugin registers one MCP server (`https://claw-link.dev/api/mcp`). After
 sign-in, you connect each app in the browser at
 [claw-link.dev](https://claw-link.dev/sign-in?utm_source=agent-plugin&utm_medium=readme).
@@ -29,15 +50,19 @@ New connections are usable immediately. No restart.
 
 ## What it contains
 
-| Component | Path | Description |
+| Host | Folder | What it holds |
 |---|---|---|
-| MCP server | `mcp.json` (Agent Plugins, Cursor) · `.mcp.json` (Claude Code) | ClawLink's hosted MCP endpoint, over Streamable HTTP with client-managed OAuth. |
-| Manifests | `plugin.json` (Agent Plugins) · `.claude-plugin/` (Claude Code plugin + marketplace) | Same name, version and description. |
-| Skill | `skills/app-integrations/` | Teaches the agent when to reach for ClawLink, and the discovery and execution order. |
+| Claude Code | `.claude-plugin/`, `.mcp.json`, `skills/` | Claude Code plugin + marketplace |
+| Cursor and other Agent Plugins clients | `plugin.json`, `mcp.json`, `skills/` | [Agent Plugins](https://agent-plugins.org) 1.1.0 |
+| GitHub Copilot | `.github/plugin/marketplace.json` → `plugins/copilot/` | Agent Plugins package |
+| Google Antigravity | `plugins/antigravity/` | `plugin.json` + `mcp_config.json` + skill |
+| MiniMax | `plugins/minimax/` | `.minimax-plugin/plugin.json` + the CLI skill (MiniMax admits no authenticated MCP in a plugin) |
+| Microsoft 365 Copilot | `plugins/m365-copilot/` | Declarative agent with ClawLink's MCP server as its action |
 
-This plugin follows the [Agent Plugins](https://agent-plugins.org) specification
-v1.1.0, so it loads in Cursor and in any other conforming client. The
-`.claude-plugin/` folder makes the same repository a Claude Code marketplace.
+Every MCP entry is the URL `https://claw-link.dev/api/mcp` and nothing else; the client runs the
+OAuth sign-in. `skills/app-integrations/` is the one source of the MCP skill: run
+`node scripts/check.mjs --write` after you edit it, which copies it into each host folder and
+checks every host's package rules (CI runs the same check).
 
 ## How it works
 

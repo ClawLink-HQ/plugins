@@ -1,0 +1,18 @@
+{
+  "name": "clawlink",
+  "description": "ClawLink: connect your agent to Gmail, Google Drive, Sheets, Instagram, LinkedIn and 1,000+ more apps.",
+  "owner": {
+    "name": "ClawLink",
+    "email": "hello@claw-link.dev",
+    "url": "https://claw-link.dev"
+  },
+  "plugins": [
+    {
+      "name": "clawlink",
+      "source": "./plugins/copilot",
+      "category": "productivity",
+      "tags": ["integrations", "oauth", "mcp", "gmail", "google-workspace", "social-media"],
+      "description": "Give GitHub Copilot the apps you already use — Gmail, Google Drive, Calendar, Sheets, Instagram, LinkedIn and 1,000+ more, through one hosted MCP server. One sign-in each, no API keys."
+    }
+  ]
+}

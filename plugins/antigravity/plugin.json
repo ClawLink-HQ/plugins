@@ -1,0 +1,22 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "clawlink",
+  "displayName": "ClawLink",
+  "version": "0.3.0",
+  "description": "Give your agent the apps you already use — Gmail, Google Drive, Calendar, Sheets, Instagram, LinkedIn and 1,000+ more. One sign-in each, no API keys.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Use ClawLink to list my connected apps, then stop.",
+    "Find my unread Gmail messages from today and summarize them.",
+    "Add a row to my Google Sheet with today's date and the build status."
+  ],
+  "author": {
+    "name": "ClawLink",
+    "email": "hello@claw-link.dev",
+    "url": "https://claw-link.dev"
+  },
+  "homepage": "https://claw-link.dev",
+  "repository": "https://github.com/ClawLink-HQ/plugins/tree/main/plugins/antigravity",
+  "license": "MIT",
+  "keywords": ["integrations", "oauth", "mcp", "gmail", "google-drive", "google-sheets", "google-calendar", "instagram", "linkedin", "notion", "automation"]
+}
