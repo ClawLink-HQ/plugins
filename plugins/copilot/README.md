@@ -2,7 +2,7 @@
 
 A GitHub Copilot plugin ([Agent Plugins](https://agent-plugins.org) 1.1.0) with two parts:
 
-- **The ClawLink MCP server** at `https://claw-link.dev/api/mcp`. Copilot signs you in to
+- **The ClawLink MCP server** at `https://claw-link.dev/api/mcp/claude`. Copilot signs you in to
   ClawLink with OAuth the first time it connects. The plugin holds no key or token.
 - **The `app-integrations` skill**, which tells Copilot when to use ClawLink and in which order
   to call its tools.
@@ -19,9 +19,8 @@ copilot plugin install clawlink@clawlink
 VS Code (Copilot agent mode): add `ClawLink-HQ/plugins` as a plugin marketplace, then install
 `clawlink` from it.
 
-Sign in to ClawLink when Copilot asks. Then connect each app once in the browser at
-[claw-link.dev](https://claw-link.dev/sign-in?utm_source=agent-plugin&utm_medium=readme), or ask
-Copilot to connect one for you.
+Sign in to ClawLink when Copilot asks. Then ask Copilot to connect an app; it gives you the
+sign-in link for that app.
 
 A free check that runs no app action: ask Copilot "Use ClawLink to list my connected apps."
 

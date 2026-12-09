@@ -1,7 +1,7 @@
 {
   "mcpServers": {
     "clawlink": {
-      "serverUrl": "https://claw-link.dev/api/mcp"
+      "serverUrl": "https://claw-link.dev/api/mcp/claude"
     }
   }
 }

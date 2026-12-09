@@ -2,7 +2,7 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "clawlink",
   "displayName": "ClawLink",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Give your agent the apps you already use — Gmail, Google Drive, Calendar, Sheets, Instagram, LinkedIn and 1,000+ more. One sign-in each, no API keys.",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [

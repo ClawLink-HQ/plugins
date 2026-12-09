@@ -47,7 +47,8 @@ const versions = {
 for (const [file, v] of Object.entries(versions)) if (v !== version) fail(`${file} has version ${v}, plugin.json has ${version}`);
 
 // Every MCP entry points at a ClawLink endpoint and carries nothing but the URL.
-const MCP = "https://claw-link.dev/api/mcp";
+// Store listings use the app-directory endpoint (split read/write, no money or AI-media actions).
+const MCP = "https://claw-link.dev/api/mcp/claude";
 for (const [file, key] of [["mcp.json", "url"], [".mcp.json", "url"], ["plugins/copilot/mcp.json", "url"], ["plugins/antigravity/mcp_config.json", "serverUrl"]]) {
   const entry = json(file).mcpServers?.clawlink ?? {};
   if (entry[key] !== MCP) fail(`${file}: mcpServers.clawlink.${key} must be ${MCP}`);
@@ -58,6 +59,12 @@ for (const m of [".claude-plugin/marketplace.json", ".github/plugin/marketplace.
   for (const p of json(m).plugins ?? []) if (!existsSync(join(root, p.source))) fail(`${m}: source ${p.source} does not exist`);
 }
 for (const f of ["plugins/m365-copilot/appPackage/manifest.json", "plugins/m365-copilot/appPackage/declarativeAgent.json", "plugins/m365-copilot/appPackage/ai-plugin.json"]) json(f);
+
+// The skill may name only tools the endpoint serves (awesome-copilot rejects a mismatch).
+const SERVED = new Set(["clawlink_whoami","clawlink_search","clawlink_list_integrations","clawlink_get_integration","clawlink_list_actions","clawlink_get_action","clawlink_get_connection","clawlink_connect_app","clawlink_disconnect","clawlink_execute_read","clawlink_execute_write","clawlink_get_execution","clawlink_report_issue"]);
+const FIELDS = new Set(["clawlink_result"]); // response fields, not tools
+for (const name of new Set(read(SKILL).match(/clawlink_[a-z_]+/g) ?? [])) if (!SERVED.has(name) && !FIELDS.has(name)) fail(`${SKILL} names ${name}, which ${MCP} does not serve`);
+for (const m of read(SKILL).matchAll(/\]\((https:\/\/claw-link\.dev\/(sign-up|sign-in|pricing)[^)]*)\)/g)) fail(`${SKILL}: marketing link ${m[1]} (store reviewers reject these)`);
 
 // Antigravity: skill body must fit the host's 24 KB limit; logo must exist.
 const ag = json("plugins/antigravity/plugin.json");

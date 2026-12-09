@@ -42,7 +42,7 @@ Marketplace. It is a skill that uses the ClawLink CLI; see [`plugins/minimax`](p
 **Microsoft 365 Copilot**: an admin uploads the app package. Build and setup steps:
 [`plugins/m365-copilot`](plugins/m365-copilot).
 
-The plugin registers one MCP server (`https://claw-link.dev/api/mcp`). After
+The plugin registers one MCP server (`https://claw-link.dev/api/mcp/claude`), ClawLink's app-directory endpoint: reads and writes are separate tools, and actions that move money or generate AI media are left out. For those, add `https://claw-link.dev/api/mcp` to your client by hand. After
 sign-in, you connect each app in the browser at
 [claw-link.dev](https://claw-link.dev/sign-in?utm_source=agent-plugin&utm_medium=readme).
 
@@ -59,7 +59,7 @@ New connections are usable immediately. No restart.
 | MiniMax | `plugins/minimax/` | `.minimax-plugin/plugin.json` + the CLI skill (MiniMax admits no authenticated MCP in a plugin) |
 | Microsoft 365 Copilot | `plugins/m365-copilot/` | Declarative agent with ClawLink's MCP server as its action |
 
-Every MCP entry is the URL `https://claw-link.dev/api/mcp` and nothing else; the client runs the
+Every MCP entry is the URL `https://claw-link.dev/api/mcp/claude` and nothing else; the client runs the
 OAuth sign-in. `skills/app-integrations/` is the one source of the MCP skill: run
 `node scripts/check.mjs --write` after you edit it, which copies it into each host folder and
 checks every host's package rules (CI runs the same check).

@@ -3,7 +3,7 @@
   "mcpServers": {
     "clawlink": {
       "type": "streamable-http",
-      "url": "https://claw-link.dev/api/mcp"
+      "url": "https://claw-link.dev/api/mcp/claude"
     }
   }
 }

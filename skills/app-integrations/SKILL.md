@@ -4,7 +4,7 @@ description: Connect Gmail, Google Drive, Google Calendar, Google Sheets, Google
 license: MIT
 metadata:
   author: clawlink
-  version: "0.3.0"
+  version: "0.4.0"
 ---
 
 # ClawLink
@@ -27,12 +27,9 @@ The plugin already registers the MCP server. The user signs in once:
 1. The agent client prompts for ClawLink sign-in the first time a tool runs.
    The user approves in the browser. In Claude Code, the user runs `/mcp`,
    selects `clawlink` and chooses Authenticate.
-2. The user connects each app at
-   [claw-link.dev](https://claw-link.dev/sign-up?utm_source=agent-plugin&utm_medium=agent).
-   You can start that flow for them with `clawlink_connect_app`.
+2. The user connects each app once in the browser. Start that flow with
+   `clawlink_connect_app`; it returns the sign-in link.
 3. New connections are usable immediately. No restart.
-
-Plans: [claw-link.dev/pricing](https://claw-link.dev/pricing?utm_source=agent-plugin&utm_medium=agent).
 
 ## Tools
 
@@ -51,7 +48,8 @@ action.
 | `clawlink_get_connection` | Check whether a connection exists and is healthy. | Read |
 | `clawlink_connect_app` | Start a connection flow the user completes in the browser. | Write |
 | `clawlink_disconnect` | Remove a connection. | Write |
-| `clawlink_execute` | Run an action after the app, action and connection are confirmed. | Write |
+| `clawlink_execute_read` | Run a read-only action (list, get, search). | Read |
+| `clawlink_execute_write` | Run an action that creates, changes, sends or deletes, after the user agrees. | Write |
 | `clawlink_get_execution` | Read a previous or stored execution result. | Read |
 | `clawlink_report_issue` | Report a ClawLink bug to the ClawLink team. | Write |
 
@@ -68,8 +66,8 @@ action.
 ## Execution workflow
 
 ```
-READ:   list_integrations → get_connection → list_actions → get_action → execute
-WRITE:  ... → get_action → summarize the change to the user → execute
+READ:   list_integrations → get_connection → list_actions → get_action → execute_read
+WRITE:  ... → get_action → summarize the change to the user → execute_write
 ```
 
 - **Read before you write.** Prefer a list, get or search call first.
@@ -80,8 +78,8 @@ WRITE:  ... → get_action → summarize the change to the user → execute
   parameters yet. Only `clawlink_get_action` loads them. Never assume an action
   takes no arguments because discovery showed none.
 - **Confirm writes.** Summarize what will change before you call
-  `clawlink_execute` for a create, update, delete or send action.
-- **Large results come back stored, not inline.** If `execute` or
+  `clawlink_execute_write` for a create, update, delete or send action.
+- **Large results come back stored, not inline.** If an execute tool or
   `get_execution` returns `clawlink_result: "stored"`, the data is held on the
   server. Read it in slices with `clawlink_get_execution` using `path`,
   `fields`, `offset` and `limit`, or `count` for the shape only. The envelope's
@@ -110,12 +108,12 @@ or into a file.
 |---|---|
 | `Unauthorized` (-32001) | The ClawLink sign-in expired or was revoked. Reconnect the ClawLink MCP server in the agent client (`/mcp` in Claude Code). |
 | An app looks unavailable | Call `clawlink_list_integrations` or `clawlink_search` first. It may already be connected. |
+| An action is "not available in this ClawLink listing" | It moves money or generates AI media, which this listing leaves out. Tell the user; do not retry. |
 | `reauth_required` on execute | Call `clawlink_connect_app` with `force_reconnect`. |
-| Quota or credit reached | The user can upgrade or add credit at [claw-link.dev/pricing](https://claw-link.dev/pricing?utm_source=agent-plugin&utm_medium=agent). |
+| Quota or credit reached | Tell the user. They manage their plan in their ClawLink account. |
 | A call keeps failing with correct input | Retry once with corrected arguments, then call `clawlink_report_issue` with `message`, plus `integration_id`, `action_id` or `execution_id` when known. It reaches the ClawLink team with the user's account attached. A human can email hello@claw-link.dev. |
 
 ## Resources
 
-- Sign in: https://claw-link.dev/sign-in?utm_source=agent-plugin&utm_medium=agent
 - Docs: https://docs.claw-link.dev
 - Support: hello@claw-link.dev

@@ -4,6 +4,16 @@ All notable changes to this plugin are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.4.0] — 2026-12-09
+
+### Changed
+
+- Every package now uses ClawLink's app-directory endpoint, `https://claw-link.dev/api/mcp/claude`.
+  Reads and writes are separate tools (`clawlink_execute_read`, `clawlink_execute_write`), and
+  actions that move money or generate AI media are left out, as the plugin directories require.
+- The skill names only the tools that endpoint serves, and has no sign-up or pricing links.
+  `scripts/check.mjs` enforces both.
+
 ## [0.3.0] — 2026-12-09
 
 ### Added
