@@ -72,6 +72,9 @@ const FIELDS = new Set(["clawlink_result"]); // response fields, not tools
 for (const name of new Set(read(SKILL).match(/clawlink_[a-z_]+/g) ?? [])) if (!SERVED.has(name) && !FIELDS.has(name)) fail(`${SKILL} names ${name}, which ${MCP} does not serve`);
 for (const m of read(SKILL).matchAll(/\]\((https:\/\/claw-link\.dev\/(sign-up|sign-in|pricing)[^)]*)\)/g)) fail(`${SKILL}: marketing link ${m[1]} (store reviewers reject these)`);
 
+// awesome-copilot's intake validates the Copilot package against Agent Plugins 1.0.0 only.
+for (const f of ["plugins/copilot/plugin.json", "plugins/copilot/mcp.json"]) if (!String(json(f).$schema).includes("/schemas/1.0.0/")) fail(`${f}: $schema must be Agent Plugins 1.0.0 (awesome-copilot refuses 1.1.0)`);
+
 // Antigravity: skill body must fit the host's 24 KB limit; logo must exist.
 const ag = json("plugins/antigravity/plugin.json");
 if (!existsSync(join(root, "plugins/antigravity", ag.logo ?? ""))) fail("plugins/antigravity: logo file missing");

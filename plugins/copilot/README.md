@@ -1,6 +1,6 @@
 # ClawLink for GitHub Copilot
 
-A GitHub Copilot plugin ([Agent Plugins](https://agent-plugins.org) 1.1.0) with two parts:
+A GitHub Copilot plugin ([Agent Plugins](https://agent-plugins.org) 1.0.0) with two parts:
 
 - **The ClawLink MCP server** at `https://claw-link.dev/api/mcp/claude`. Copilot signs you in to
   ClawLink with OAuth the first time it connects. The plugin holds no key or token.
