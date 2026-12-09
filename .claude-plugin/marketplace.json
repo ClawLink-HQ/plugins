@@ -10,9 +10,16 @@
   "plugins": [
     {
       "name": "clawlink",
-      "source": "./",
+      "source": "./plugins/claude",
       "category": "productivity",
-      "tags": ["integrations", "oauth", "mcp", "gmail", "google-workspace", "social-media"]
+      "tags": [
+        "integrations",
+        "oauth",
+        "mcp",
+        "gmail",
+        "google-workspace",
+        "social-media"
+      ]
     }
   ]
 }

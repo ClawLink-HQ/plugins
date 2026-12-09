@@ -4,7 +4,7 @@ description: Connect Gmail, Google Drive, Google Calendar, Google Sheets, Google
 license: MIT
 metadata:
   author: clawlink
-  version: "0.4.0"
+  version: "0.5.0"
 ---
 
 # ClawLink

@@ -52,7 +52,7 @@ New connections are usable immediately. No restart.
 
 | Host | Folder | What it holds |
 |---|---|---|
-| Claude Code | `.claude-plugin/`, `.mcp.json`, `skills/` | Claude Code plugin + marketplace |
+| Claude Code / Claude directory | `.claude-plugin/marketplace.json` → `plugins/claude/` | Claude plugin (MCP server in `plugin.json`) + skill |
 | Cursor and other Agent Plugins clients | `plugin.json`, `mcp.json`, `skills/` | [Agent Plugins](https://agent-plugins.org) 1.1.0 |
 | GitHub Copilot | `.github/plugin/marketplace.json` → `plugins/copilot/` | Agent Plugins package |
 | Google Antigravity | `plugins/antigravity/` | `plugin.json` + `mcp_config.json` + skill |

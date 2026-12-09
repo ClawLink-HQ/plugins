@@ -4,6 +4,14 @@ All notable changes to this plugin are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.5.0] — 2026-12-09
+
+### Changed
+
+- The Claude plugin moved to `plugins/claude/` (manifest with icon, privacy policy URL and the MCP
+  server inline). The marketplace points there. The Claude directory scans the whole submitted
+  folder, so the other hosts' files must stay outside it.
+
 ## [0.4.0] — 2026-12-09
 
 ### Changed

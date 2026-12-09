@@ -23,7 +23,7 @@ const walk = (dir) => readdirSync(dir).flatMap((n) => {
 });
 
 const SKILL = "skills/app-integrations/SKILL.md";
-const SKILL_COPIES = ["plugins/copilot", "plugins/antigravity"];
+const SKILL_COPIES = ["plugins/claude", "plugins/copilot", "plugins/antigravity"];
 if (process.argv.includes("--write")) {
   for (const dir of SKILL_COPIES) {
     mkdirSync(join(root, dir, dirname(SKILL)), { recursive: true });
@@ -38,7 +38,7 @@ for (const dir of SKILL_COPIES) {
 // One version everywhere.
 const version = json("plugin.json").version;
 const versions = {
-  ".claude-plugin/plugin.json": json(".claude-plugin/plugin.json").version,
+  "plugins/claude/.claude-plugin/plugin.json": json("plugins/claude/.claude-plugin/plugin.json").version,
   "plugins/copilot/plugin.json": json("plugins/copilot/plugin.json").version,
   "plugins/antigravity/plugin.json": json("plugins/antigravity/plugin.json").version,
   "plugins/minimax/.minimax-plugin/plugin.json": json("plugins/minimax/.minimax-plugin/plugin.json").version,
@@ -49,7 +49,7 @@ for (const [file, v] of Object.entries(versions)) if (v !== version) fail(`${fil
 // Every MCP entry points at a ClawLink endpoint and carries nothing but the URL.
 // Store listings use the app-directory endpoint (split read/write, no money or AI-media actions).
 const MCP = "https://claw-link.dev/api/mcp/claude";
-for (const [file, key] of [["mcp.json", "url"], [".mcp.json", "url"], ["plugins/copilot/mcp.json", "url"], ["plugins/antigravity/mcp_config.json", "serverUrl"]]) {
+for (const [file, key] of [["mcp.json", "url"], ["plugins/copilot/mcp.json", "url"], ["plugins/antigravity/mcp_config.json", "serverUrl"]]) {
   const entry = json(file).mcpServers?.clawlink ?? {};
   if (entry[key] !== MCP) fail(`${file}: mcpServers.clawlink.${key} must be ${MCP}`);
   const extra = Object.keys(entry).filter((k) => k !== key && k !== "type");
@@ -58,6 +58,12 @@ for (const [file, key] of [["mcp.json", "url"], [".mcp.json", "url"], ["plugins/
 for (const m of [".claude-plugin/marketplace.json", ".github/plugin/marketplace.json"]) {
   for (const p of json(m).plugins ?? []) if (!existsSync(join(root, p.source))) fail(`${m}: source ${p.source} does not exist`);
 }
+// Claude directory: the bundle is plugins/claude alone (the validator scans the whole folder).
+const claude = json("plugins/claude/.claude-plugin/plugin.json");
+if (claude.mcpServers?.clawlink?.url !== MCP) fail(`plugins/claude: mcpServers.clawlink.url must be ${MCP}`);
+for (const k of ["icon", "privacyPolicyUrl"]) if (!claude[k]) fail(`plugins/claude: ${k} is required by the Claude directory`);
+if (!existsSync(join(root, "plugins/claude", claude.icon ?? ""))) fail("plugins/claude: icon file missing");
+for (const p of walk(join(root, "plugins/claude"))) if (!/\.(md|json|png)$|LICENSE$/.test(p)) fail(`plugins/claude: ${relative(root, p)} is not Markdown, JSON or PNG (the directory refuses it)`);
 for (const f of ["plugins/m365-copilot/appPackage/manifest.json", "plugins/m365-copilot/appPackage/declarativeAgent.json", "plugins/m365-copilot/appPackage/ai-plugin.json"]) json(f);
 
 // The skill may name only tools the endpoint serves (awesome-copilot rejects a mismatch).
