@@ -23,7 +23,10 @@ const walk = (dir) => readdirSync(dir).flatMap((n) => {
 });
 
 const SKILL = "skills/app-integrations/SKILL.md";
-const SKILL_COPIES = ["plugins/claude", "plugins/copilot", "plugins/antigravity"];
+// Copilot does not carry the general skill: awesome-copilot rejected it (issue #6979,
+// "routes general app requests through ClawLink without adding a distinct task workflow").
+// Its package has task skills of its own, checked below.
+const SKILL_COPIES = ["plugins/claude", "plugins/antigravity"];
 if (process.argv.includes("--write")) {
   for (const dir of SKILL_COPIES) {
     mkdirSync(join(root, dir, dirname(SKILL)), { recursive: true });
@@ -39,7 +42,6 @@ for (const dir of SKILL_COPIES) {
 const version = json("plugin.json").version;
 const versions = {
   "plugins/claude/.claude-plugin/plugin.json": json("plugins/claude/.claude-plugin/plugin.json").version,
-  "plugins/copilot/plugin.json": json("plugins/copilot/plugin.json").version,
   "plugins/antigravity/plugin.json": json("plugins/antigravity/plugin.json").version,
   "plugins/minimax/.minimax-plugin/plugin.json": json("plugins/minimax/.minimax-plugin/plugin.json").version,
   [SKILL]: read(SKILL).match(/version: "([^"]+)"/)?.[1],
@@ -71,6 +73,23 @@ const SERVED = new Set(["clawlink_whoami","clawlink_search","clawlink_list_integ
 const FIELDS = new Set(["clawlink_result"]); // response fields, not tools
 for (const name of new Set(read(SKILL).match(/clawlink_[a-z_]+/g) ?? [])) if (!SERVED.has(name) && !FIELDS.has(name)) fail(`${SKILL} names ${name}, which ${MCP} does not serve`);
 for (const m of read(SKILL).matchAll(/\]\((https:\/\/claw-link\.dev\/(sign-up|sign-in|pricing)[^)]*)\)/g)) fail(`${SKILL}: marketing link ${m[1]} (store reviewers reject these)`);
+
+// Copilot task skills: own version (the package is reviewed by a pinned commit), folder name =
+// frontmatter name, every skill at the package version, only served tools, no marketing links.
+const COPILOT = "plugins/copilot";
+const copilotVersion = json(`${COPILOT}/plugin.json`).version;
+const copilotSkills = readdirSync(join(root, COPILOT, "skills"));
+if (copilotSkills.length < 2) fail(`${COPILOT}: needs task skills (awesome-copilot refuses a general gateway skill alone)`);
+if (copilotSkills.includes("app-integrations")) fail(`${COPILOT}: the general app-integrations skill must not ship here`);
+for (const dir of copilotSkills) {
+  const file = `${COPILOT}/skills/${dir}/SKILL.md`;
+  const text = read(file);
+  if (text.match(/^name: (.+)$/m)?.[1]?.trim() !== dir) fail(`${file}: frontmatter name must match its folder`);
+  if (text.match(/version: "([^"]+)"/)?.[1] !== copilotVersion) fail(`${file}: version must be ${copilotVersion}`);
+  if ((text.match(/^description: (.+)$/m)?.[1] ?? "").length > 1024) fail(`${file}: description over 1024 characters`);
+  for (const name of new Set(text.match(/clawlink_[a-z_]+/g) ?? [])) if (!SERVED.has(name) && !FIELDS.has(name)) fail(`${file} names ${name}, which ${MCP} does not serve`);
+  if (/claw-link\.dev\/(sign-up|sign-in|pricing)/.test(text)) fail(`${file}: marketing link (store reviewers reject these)`);
+}
 
 // awesome-copilot's intake validates the Copilot package against Agent Plugins 1.0.0 only.
 for (const f of ["plugins/copilot/plugin.json", "plugins/copilot/mcp.json"]) if (!String(json(f).$schema).includes("/schemas/1.0.0/")) fail(`${f}: $schema must be Agent Plugins 1.0.0 (awesome-copilot refuses 1.1.0)`);

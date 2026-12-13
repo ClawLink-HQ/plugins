@@ -11,8 +11,15 @@
       "name": "clawlink",
       "source": "./plugins/copilot",
       "category": "productivity",
-      "tags": ["integrations", "oauth", "mcp", "gmail", "google-workspace", "social-media"],
-      "description": "Give GitHub Copilot the apps you already use — Gmail, Google Drive, Calendar, Sheets, Instagram, LinkedIn and 1,000+ more, through one hosted MCP server. One sign-in each, no API keys."
+      "tags": [
+        "release-notes",
+        "standup",
+        "issue-triage",
+        "integrations",
+        "oauth",
+        "mcp"
+      ],
+      "description": "Three team workflows for GitHub Copilot: release notes from git history to Slack, Notion or email; a daily standup from commits, issues and calendar; a customer thread to a tracked issue with code pointers. Apps are reached through the hosted ClawLink MCP server with OAuth sign-in."
     }
   ]
 }

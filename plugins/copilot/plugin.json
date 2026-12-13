@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "clawlink",
-  "version": "0.5.0",
-  "description": "Give your agent the apps you already use — Gmail, Google Drive, Calendar, Sheets, Instagram, LinkedIn and 1,000+ more. One sign-in each, no API keys.",
+  "version": "0.6.0",
+  "description": "Three team workflows for Copilot that reach outside the repository through the ClawLink MCP server: publish release notes from git history, post a daily standup from commits, issues and calendar, and turn a customer thread into a tracked issue with code pointers.",
   "author": {
     "name": "ClawLink",
     "email": "hello@claw-link.dev",
@@ -11,5 +11,15 @@
   "homepage": "https://claw-link.dev",
   "repository": "https://github.com/ClawLink-HQ/plugins/tree/main/plugins/copilot",
   "license": "MIT",
-  "keywords": ["integrations", "oauth", "mcp", "gmail", "google-drive", "google-sheets", "google-calendar", "instagram", "linkedin", "notion", "automation"]
+  "keywords": [
+    "release-notes",
+    "changelog",
+    "standup",
+    "issue-triage",
+    "support",
+    "slack",
+    "notion",
+    "mcp",
+    "oauth"
+  ]
 }

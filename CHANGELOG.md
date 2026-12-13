@@ -4,6 +4,16 @@ All notable changes to this plugin are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## Copilot package [0.6.0] — 2026-12-13
+
+### Changed
+
+- `plugins/copilot` now ships three task skills in place of the general `app-integrations`
+  skill: `release-announcement`, `daily-standup` and `support-thread-to-issue`. The
+  awesome-copilot maintainers rejected the general skill because the MCP server already
+  provides the schema, retrieval and write tools, and asked for distinct task workflows.
+- The Copilot package has its own version from here. The other host packages stay at 0.5.0.
+
 ## [0.5.0] — 2026-12-09
 
 ### Changed
