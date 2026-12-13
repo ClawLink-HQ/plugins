@@ -4,6 +4,14 @@ All notable changes to this plugin are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.5.1] — 2026-12-13
+
+### Changed
+
+- The skill no longer tells the agent not to use a browser or other sources. It now says what
+  ClawLink is a good fit for, and leaves the choice of tool to the agent. The Claude directory
+  refused 0.5.0 for that sentence.
+
 ## [0.5.0] — 2026-12-09
 
 ### Changed
